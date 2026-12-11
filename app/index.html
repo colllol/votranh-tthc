@@ -574,7 +574,7 @@
 
       <h3><span class="n">3</span> Các bước nộp hồ sơ trực tuyến</h3>
       <ul>
-        <li><b>Bước 1:</b> Truy cập <a href="https://vpcp.dichvucong.gov.vn/p/home/dvc-trang-chu.html" target="_blank" rel="noopener">Cổng Dịch vụ công Quốc gia</a>, đăng nhập bằng VNeID.</li>
+        <li><b>Bước 1:</b> Truy cập <a href="https://dichvucong.gov.vn/thu-tuc-hanh-chinh" target="_blank" rel="noopener">Cổng Dịch vụ công Quốc gia</a>, đăng nhập bằng VNeID.</li>
         <li><b>Bước 2:</b> Tìm thủ tục cần thực hiện, chọn cơ quan giải quyết là <b>UBND xã Vô Tranh</b>.</li>
         <li><b>Bước 3:</b> Điền tờ khai trực tuyến, tải lên bản chụp các giấy tờ theo yêu cầu.</li>
         <li><b>Bước 4:</b> Thanh toán lệ phí (nếu có) và nhận mã hồ sơ để theo dõi tiến độ.</li>
@@ -590,7 +590,7 @@
 
       <h3><span class="n">5</span> Đường dẫn tra cứu chính thức</h3>
       <div class="chips">
-        <a class="chip" href="https://vpcp.dichvucong.gov.vn/p/home/dvc-ket-qua-thu-tuc.html?tukhoa=&amp;tinh_thanh=Th%C3%A1i%20Nguy%C3%AAn" target="_blank" rel="noopener">TTHC Tỉnh Thái Nguyên (H55)</a>
+        <a class="chip" href="https://dichvucong.gov.vn/thu-tuc-hanh-chinh" target="_blank" rel="noopener">TTHC Tỉnh Thái Nguyên (H55)</a>
         <a class="chip" href="https://votranh.thainguyen.gov.vn/van-ban-tai-lieu" target="_blank" rel="noopener">Văn bản – Tài liệu xã</a>
         <a class="chip" href="https://votranh.thainguyen.gov.vn/hoi-dap" target="_blank" rel="noopener">Hỏi đáp – Phản ánh</a>
         <a class="chip" href="https://votranh.thainguyen.gov.vn/cai-cach-thu-tuc-hanh-chinh" target="_blank" rel="noopener">Cải cách TTHC</a>
@@ -803,8 +803,8 @@
     </div>
     <div class="foot-col">
       <h5>Dịch vụ công</h5>
-      <a href="https://vpcp.dichvucong.gov.vn/p/home/dvc-ket-qua-thu-tuc.html?tukhoa=&amp;tinh_thanh=Th%C3%A1i%20Nguy%C3%AAn" target="_blank" rel="noopener">TTHC Tỉnh Thái Nguyên</a>
-      <a href="https://vpcp.dichvucong.gov.vn/" target="_blank" rel="noopener">Cổng DVC Quốc gia</a>
+      <a href="https://dichvucong.gov.vn/thu-tuc-hanh-chinh" target="_blank" rel="noopener">TTHC Tỉnh Thái Nguyên</a>
+      <a href="https://dichvucong.gov.vn/" target="_blank" rel="noopener">Cổng DVC Quốc gia</a>
       <a href="https://votranh.thainguyen.gov.vn/cai-cach-thu-tuc-hanh-chinh" target="_blank" rel="noopener">Cải cách thủ tục hành chính</a>
       <a href="https://votranh.thainguyen.gov.vn/hoi-dap" target="_blank" rel="noopener">Hỏi đáp – Phản ánh</a>
       <a href="https://votranh.thainguyen.gov.vn/lich-cong-tac" target="_blank" rel="noopener">Lịch công tác</a>
@@ -829,6 +829,7 @@
 <script src="officials.js"></script>
 <script src="eforms.js"></script>
 <script src="data.js"></script>
+<script src="dvc-links.js"></script>
 <script>
 (function () {
   'use strict';
@@ -837,6 +838,9 @@
   if (!DATA) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font-family:sans-serif">Không tải được dữ liệu (data.js).</p>'); return; }
   var PROCS = DATA.procedures, SECTORS = DATA.sectors, CFG = DATA.config;
   var DVC = 'https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-hanh-chinh.html?ma_thu_tuc=';
+  /* Cổng DVC Quốc gia (giao diện mới): link chi tiết dạng /thu-tuc-hanh-chinh/<id> */
+  var DVC_OFFICIAL = 'https://dichvucong.gov.vn/thu-tuc-hanh-chinh/';
+  var DVC_LIST = 'https://dichvucong.gov.vn/thu-tuc-hanh-chinh';
 
   var ICON = {
     userCheck:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/>',
@@ -869,7 +873,7 @@
     {label:'Khảo sát hài lòng', sub:'Đánh giá chất lượng phục vụ', icon:'star', go:'survey'},
     {label:'Quyết định công bố TTHC', sub:'Thông báo 93/TB-UBND', icon:'fileBadge', href:'https://votranh.thainguyen.gov.vn/cai-cach-thu-tuc-hanh-chinh/thong-bao-cong-khai-danh-muc-thu-tuc-hanh-chinh-xa-vo-tranh-257596'},
     {label:'Eform mẫu đơn', sub:'17 biểu mẫu điền & in trực tiếp', icon:'fileText', go:'eform'},
-    {label:'TTHC Cấp Tỉnh, Sở, ngành', sub:'Tra cứu theo mã H55', icon:'building', href:'https://vpcp.dichvucong.gov.vn/p/home/dvc-ket-qua-thu-tuc.html?tukhoa=&tinh_thanh=Th%C3%A1i%20Nguy%C3%AAn'},
+    {label:'TTHC Cấp Tỉnh, Sở, ngành', sub:'Tra cứu trên Cổng DVC Quốc gia', icon:'building', href:'https://dichvucong.gov.vn/thu-tuc-hanh-chinh'},
     {label:'TTHC Đặc thù lĩnh vực Đất đai', sub:'', icon:'map', tag:'dat-dai'},
     {label:'Sổ tay hướng dẫn DVC Trực tuyến', sub:'Hướng dẫn nộp hồ sơ online', icon:'book', go:'guide'},
     {label:'Hỗ trợ Doanh nghiệp - Hộ kinh doanh', sub:'', icon:'briefcase', tag:'doanh-nghiep'}
@@ -994,7 +998,7 @@
   });
 
   /* ---------------- QR ---------------- */
-  var DVC_PORTAL = 'https://vpcp.dichvucong.gov.vn/p/home/dvc-ket-qua-thu-tuc.html?tukhoa=&tinh_thanh=' + encodeURIComponent('Thái Nguyên');
+  var DVC_PORTAL = DVC_LIST;
   var DVC_SEARCH = 'https://vpcp.dichvucong.gov.vn/p/home/dvc-ket-qua-thu-tuc.html?tukhoa=';
   function qrImg(text){
     try {
@@ -1293,7 +1297,8 @@
     document.getElementById('d-level').textContent = p.level || 'Cấp Xã';
     document.getElementById('d-qd').textContent = p.qd || '—';
     var shortCode = String(p.code).split('.').slice(0,2).join('.');
-    var dvcUrl = DVC + encodeURIComponent(p.code);
+    var uid = (window.DVC_LINKS || {})[p.code];
+    var dvcUrl = uid ? (DVC_OFFICIAL + uid) : (DVC + encodeURIComponent(p.code));
     document.getElementById('d-dvc').href = dvcUrl;
     var kw = String(p.name).replace(/\s+/g, ' ').trim();
     document.getElementById('d-dvc-alt').href = DVC_SEARCH + encodeURIComponent(kw) + '&tinh_thanh=' + encodeURIComponent('Thái Nguyên');
